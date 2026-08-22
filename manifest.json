@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Songsterr Watch",
+  "version": "1.1.5",
+  "description": "Songsterrの楽曲とアーティストをお気に入り登録し、更新を通知します。",
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": ["https://www.songsterr.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "Songsterr Watch",
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.songsterr.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
